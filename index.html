@@ -165,14 +165,15 @@
     </div>
 
     <!-- CATEGORY TABS -->
-    <div class="work-tabs" role="group" aria-label="Filter projects">
-      <button class="work-tab active" data-filter="all">All Works</button>
-      <button class="work-tab" data-filter="wordpress">WordPress</button>
-      <button class="work-tab" data-filter="ghl">GoHighLevel</button>
-      <button class="work-tab" data-filter="other">Other Websites</button>
-      <button class="work-tab" data-filter="graphic">Graphic Design</button>
-      <button class="work-tab" data-filter="uiux">UI/UX Design</button>
-    </div>
+   
+<div class="work-tabs" role="group" aria-label="Filter projects">
+  <button class="work-tab active" data-filter="all">All Works</button>
+  <button class="work-tab" data-filter="wordpress">WordPress</button>
+  <button class="work-tab" data-filter="ghl">GoHighLevel</button>
+  <button class="work-tab" data-filter="other">Wix</button>
+  <button class="work-tab" data-filter="uiux">UI/UX Design</button>
+  <button class="work-tab" data-filter="graphic">Graphic Design</button>
+</div>
 
     <!-- PROJECT GRID -->
     <div class="work-grid">
@@ -505,6 +506,34 @@
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold:0.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  
+document.addEventListener("DOMContentLoaded", function () {
+  const tabs = document.querySelectorAll(".work-tab");
+  const cards = document.querySelectorAll(".work-card");
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", function () {
+      // Update active tab
+      tabs.forEach(item => item.classList.remove("active"));
+      this.classList.add("active");
+
+      const filter = this.dataset.filter;
+
+      // Filter project cards
+      cards.forEach(card => {
+        const category = card.dataset.category;
+
+        if (filter === "all" || category === filter) {
+          card.classList.remove("is-hidden");
+        } else {
+          card.classList.add("is-hidden");
+        }
+      });
+    });
+  });
+});
+
 </script>
 </body>
 </html>
