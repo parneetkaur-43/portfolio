@@ -1113,3 +1113,7 @@ footer nav.f-nav a:hover {
     aspect-ratio: 4 / 3;
   }
 }
+
+.work-card.is-hidden {
+  display: none !important;
+}
